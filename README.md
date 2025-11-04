@@ -1,31 +1,32 @@
-# Insurance Premium Prediction
+# 🧠 Premium Predictor API (FastAPI + Docker + ML Model)
 
-Small FastAPI service that predicts insurance premium category.
+A lightweight **machine learning API** built with **FastAPI**, **Pydantic**, and **Scikit-learn**, fully containerized using **Docker**.  
+It predicts an insurance premium category based on user inputs such as age, BMI, income, city, and lifestyle risk factors.
 
-Quick start
-1. Create and activate a Python virtualenv:
-   - python -m venv myenv
-   - myenv\Scripts\activate   (Windows) or source myenv/bin/activate (macOS/Linux)
-2. Install dependencies:
-   - pip install -r requirements.txt
-3. Do NOT commit your model pickle to the repo (it's ignored by .gitignore).
-4. Run the service:
-   - uvicorn app:app --reload
-5. Predict:
-   - POST to http://127.0.0.1:8000/predict with JSON body matching schema.UserInput
+---
 
-Pushing to GitHub (example)
-- Initialize and commit:
-  - git init
-  - git add .
-  - git commit -m "Initial commit"
-- Create repo with GitHub CLI and push:
-  - gh repo create my-repo --public --source=. --remote=origin --push
-- Or create on github.com and:
-  - git remote add origin https://github.com/<USER>/<REPO>.git
-  - git branch -M main
-  - git push -u origin main
+## 🚀 Features
+- 🐳 Fully containerized with **Docker** — no manual setup required  
+- ✅ Input validation and data parsing using **Pydantic**  
+- 📊 Automatically computes BMI, age group, lifestyle risk, and city tier  
+- 🤖 Loads a pre-trained **ML model (`model.pkl`)** for prediction  
+- 🔍 Includes a **model health check** endpoint  
+- 🧾 Returns clean, structured **JSON responses**  
 
-Notes
-- Keep large binary model files out of the repo; store them in a model registry or GitHub Releases / cloud storage.
-- If you want, I can add a GitHub Actions workflow to run tests or lint on push — tell me if you want that.
+---
+
+## 🧩 Tech Stack
+- **Python 3**
+- **FastAPI**
+- **Pydantic**
+- **Scikit-learn**
+- **Docker**
+
+---
+
+## 🐳 Run the Project with Docker (Recommended)
+
+You can directly pull and run the pre-built Docker image from Docker Hub:
+
+docker pull harshh25/premium_predictor-api:latest
+docker run -d -p 8000:8000 harshh25/premium_predictor-api:latest
